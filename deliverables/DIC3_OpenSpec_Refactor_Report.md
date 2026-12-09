@@ -1,6 +1,6 @@
 # DIC3 Project Proposal Refactor 報告：Energy Detective
 
-組別 20｜GitHub：https://github.com/lun-09-15/AIoT_Final_Proj
+組別 20｜GitHub：https://github.com/timeil0611/DIC5-Energy-Detective
 
 本組專題 Energy Detective 是家庭用電分析與節能決策 Agent，核心定位為「LLM 只負責理解與協調、數字一律由工具計算、回答輸出前必須對證據」。本次依課程要求以 OpenSpec 進行 spec-driven 重構，共完成五項工作。
 

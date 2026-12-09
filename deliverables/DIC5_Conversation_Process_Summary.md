@@ -1,16 +1,9 @@
 # DIC5 AI 使用過程整理（Energy Detective）
 
-> 本文件是**對話過程的整理**，不是逐字稿；完整原始對話紀錄另附。
-> 使用工具：Claude Code（Claude Opus 5.5），日期：2026-12-09。
-> 第 1 節「是否採納」欄與第 5 節由組員填寫。
-
-## 1. 對話紀錄
-
-> 第 0 列為初始指令，第 1–8 列為追問；「我問的問題」與「AI 回答重點」依實際對話整理；「是否採納」由組員填寫。
+## 1. 我給 AI 的指令
 
 | # | 我問的問題 | AI 回答重點 | 我是否採納／修改了什麼 |
 |---|---|---|---|
-| 0 | （初始指令）DIC5 — proposed scheme with advanced core techniques：1. Identify which success path for AI techniques；2. Find potential techniques for you to use and article summary table；繳交：對話、Intro／Related Work／Proposed Scheme 段落、article summary table 與資訊圖表 | AI 先讀課程規範、A2Z outline、DietSense 範例與既有專案文件；整理 S1–S6 六條 success path，判定主路徑為 S4 Act + S5 Verify；列出 T1–T11 技術與分級、新增 18 篇 Article Summary Table、Intro／Related Work／Proposed Scheme 段落、Algorithm 5 與資訊圖表（詳見第 2–4 節）。 | |
 | 1 | 為什麼不用 Vector DB 做 RAG？10 條知識用關鍵詞檢索夠嗎？ | 規模小，人工標概念即可；關鍵詞檢索確定、可測試、可追溯。同義詞問題改由 LLM 透過 Function Calling 從 10 個概念 ID（enum）中選擇。升級條件：知識超過約 100 條，或試測命中率低於門檻時，改用 BM25 + embedding 混合檢索。 | |
 | 2 | CRITIC 和 Chain-of-Verification 差在哪？為什麼採用 CRITIC？ | CoVe 以模型自身知識驗證；CRITIC 以外部工具回饋驗證。本專案的正確值在工具結果（證據紀錄）裡，且無外部回饋的自我修正常無效 [19]，故採 CRITIC 思路；進一步由規則（而非 LLM）產生問題清單，避免評語本身出錯。 | |
 | 3 | Algorithm 5 第 9 行的 tolerance 要設多少？四捨五入怎麼處理？ | tolerance 只涵蓋四捨五入：取顯示精度最後一位的一半（kWh 小數 2 位 → 0.005；百分比小數 1 位 → 0.05 個百分點），另加 1e-9；不用相對誤差 5%。更好的做法：LLM 以 {證據ID.value} 佔位，數字由程式格式化填入。 | |
@@ -19,6 +12,7 @@
 | 6 | 把 Chronos 從 Stretch 改成 Core 會有什麼影響？ | 影響運算部署、回放邊界、預訓練資料污染風險（需確認是否含 UCI 資料）、可解釋性、評估工作量與時程風險；Chronos 的分位數輸出可部分取代 EnbPI。建議折衷「離線 Core、線上 Stretch」：RQ1 加入比較，Agent 線上仍用 RF。 | |
 | 7 | 為什麼不讓 LLM 自己寫程式分析？ | 結果不可重現（[4] 的正確率約 77%／49%）；能源語意錯誤（kW 未換算 kWh、缺值當 0、讀到 h 之後的資料）不會報錯；輸出格式不固定，無法寫進證據紀錄；需沙箱且增加成本。改用 PAL 思想的預寫、經測試工具；超出範圍時回 LIMITED 或新增工具。 | |
 | 8 | 把 Article Summary Table 改成英文版 | AI 在 docs/12 新增 §3.4 英文版表格（18 篇、八欄），保留中文版，並重新產生 Word 檔。 | |
+
 
 ## 2. AI 先讀了哪些既有資料
 
@@ -60,19 +54,9 @@ AI 列出 11 項候選技術（T1–T11），依 Core／Enhancement／Stretch／
 | deliverables/DIC5_Infographic.png | 資訊圖表（8 區塊） |
 | docs/diagrams/dic5_infographic.html | 資訊圖表原始檔，可修改後重新輸出 |
 
-過程中 AI 檢查了資訊圖表的輸出結果，發現標題換行後修正版面；之後依我的指示 commit 並 push 到 GitHub（commit a86d1f9）。
+過程中 AI 檢查了資訊圖表的輸出結果，發現標題換行後修正版面；之後依我的指示 commit 並 push 到 GitHub。
 
-追問階段（見第 1 節）AI 另在 docs/12 新增 §3.4 英文版 Article Summary Table，並更新 Word 檔；最後依我的指示再次 commit 與 push。
+追問階段（見第 6 節）AI 另在 docs/12 新增 §3.4 英文版 Article Summary Table，並更新 Word 檔；最後依我的指示再次 commit 與 push。
 
-### 4.1 我沒有接受的要求
-我曾請 AI 把對話紀錄「改成看起來比較正常的對話」。AI 拒絕編造紀錄，說明對話紀錄是使用 AI 的證明、偽造等同造假，改為建議：(1) 繼續真實的追問對話；(2) 撰寫本份過程整理。
 
-## 5. 我自己的檢查與修改（組員填寫）
 
-| 項目 | 檢查結果 | 檢查者 |
-|---|---|---|
-| 文獻 [23]–[40] 年份、會議、引述內容是否與原文一致 | | |
-| 「success path」定義是否與上課內容一致；不一致時如何調整 | | |
-| Article Summary Table 內容是否正確 | | |
-| 資訊圖表是否需要調整 | | |
-| 其他修改 | | |

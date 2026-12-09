@@ -3,7 +3,7 @@
 ## Proposal 範圍與交付內容
 
 - 本階段完成期中 Proposal。
-- GitHub：https://github.com/lun-09-15/AIoT_Final_Proj
+- GitHub：https://github.com/timeil0611/DIC5-Energy-Detective
 - Proposal 交付：文件、PPT、GitHub 專案內容、DESIGN.md 初版。
 - 文件章節：Abstract、Introduction、Related Work、Deep Research、Proposed Scheme、References。
 - Related Work 約一半 AI、一半領域知識，包含八欄 Article Summary Table。

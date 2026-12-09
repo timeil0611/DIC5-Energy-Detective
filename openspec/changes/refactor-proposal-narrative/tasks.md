@@ -31,5 +31,5 @@
 - [x] 5.1 DESIGN.md 加註 OpenSpec 來源；README 新增 OpenSpec 工作流程；`myplan/` 新增重構紀錄
 - [ ] 5.2 組員核對 [17]–[22] 原文（年份、會議、引述內容）
 - [ ] 5.3 依新版文字更新 Proposal DOCX／PDF 的第 1–3 章與 PPT 對應頁
-- [ ] 5.4 git commit／push 至 lun-09-15/AIoT_Final_Proj
+- [ ] 5.4 git commit／push 至 timeil0611/DIC5-Energy-Detective
 - [ ] 5.5 完成後 `openspec archive refactor-proposal-narrative`
